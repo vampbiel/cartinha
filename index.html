@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cartinha</title>
+<meta name="description" content="Uma carta de amor com um buquê de margaridas e lírios brancos. Toque no envelope para abrir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#fbdce7;--bg2:#fff7f1;--ink:#6b2f45;--muted:#8a4f66;--paper:#fffaf0;--pi:#4a2a30;--line:#e9c9cf;--acc:#d8446f;--env:#efd2bb;--env2:#e3bd9f;--flap:#f7e1cf;--veil:rgba(60,15,35,.55);--sh:rgba(110,35,65,.3)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1b1018;--bg2:#2e1a28;--ink:#f8dbe6;--muted:#d4aabc;--env:#e2c2a9;--env2:#cfa88b;--flap:#ecd0bb;--veil:rgba(8,2,6,.7);--sh:rgba(0,0,0,.55)}}
+:root[data-theme="dark"]{--bg1:#1b1018;--bg2:#2e1a28;--ink:#f8dbe6;--muted:#d4aabc;--env:#e2c2a9;--env2:#cfa88b;--flap:#ecd0bb;--veil:rgba(8,2,6,.7);--sh:rgba(0,0,0,.55)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;display:flex;flex-direction:column;align-items:center;overflow-x:hidden;overflow-y:auto;color:var(--ink);background-color:var(--bg1);background-image:radial-gradient(ellipse at 50% 38%,var(--bg2),var(--bg1) 78%);font-family:"Cormorant Garamond",Georgia,serif;text-align:center}
+main{margin:auto 0;width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0}
+h1{margin:0;font:700 clamp(2rem,7vw,2.8rem)/1.1 "Dancing Script",cursive;color:var(--acc)}
+.sub{margin:0;font-style:italic;font-size:1.15rem;color:var(--muted)}
+.scene{position:relative;width:min(94vw,480px);cursor:pointer}
+@supports (width:1dvh){.scene{width:min(94vw,480px,max(230px,calc((100dvh - 200px)*.8)))}}
+.scene>svg{display:block;width:100%;height:auto;overflow:visible}
+
+
+.hint{margin:0;font:500 1.25rem "Dancing Script",cursive;color:var(--ink)}
+
+
+.env{position:absolute;right:0;bottom:4%;width:42%;aspect-ratio:3/2;padding:0;border:0;background:none;cursor:pointer;perspective:700px;transform:rotate(-6deg);filter:drop-shadow(0 8px 10px var(--sh))}
+
+
+.env:focus-visible{outline:3px solid var(--acc);outline-offset:6px}
+.env>span{position:absolute;display:block}
+.eb{inset:0;background:var(--env2);border-radius:5px}
+.ep{left:7%;right:7%;top:8%;bottom:8%;background:var(--paper);border-radius:3px;z-index:1;transition:transform .7s ease .15s}
+.open .ep{transform:translateY(-52%)}
+.ef{inset:0;background:var(--env);border-radius:5px;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:2}
+.el{inset:0;z-index:3}
+.el svg{display:block;width:100%;height:100%}
+.el path{fill:none;stroke:var(--env2);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.eflap{left:0;right:0;top:0;height:56%;background:var(--flap);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;z-index:4;transition:transform .6s ease,z-index 0s .3s}
+.open .eflap{transform:rotateX(180deg);z-index:0}
+.es{left:50%;top:56%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:5;transition:opacity .3s}
+.es svg{display:block;width:100%;height:100%}
+.open .es{opacity:0}
+
+.ov{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 14px);background:var(--veil);backdrop-filter:blur(4px);overflow:hidden;opacity:0;transition:opacity .4s}
+.ov[hidden]{display:none}
+.ov.show{opacity:1}
+.letter{position:relative;z-index:2;width:100%;max-width:560px;max-height:100%;overflow:auto;padding:clamp(26px,6vw,46px);background:var(--paper);color:var(--pi);border-radius:6px;box-shadow:0 24px 60px var(--sh),inset 0 0 0 8px var(--paper),inset 0 0 0 9px var(--line);transform:translateY(70px) scale(.85);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.show .letter{transform:none}
+.letter>:not(.x){opacity:0}
+.show .letter>:not(.x){animation:up .8s both;animation-delay:calc(.5s + var(--i,0)*.45s)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.letter h2{margin:0 0 .4em;font:700 clamp(2.1rem,8vw,2.9rem)/1.1 "Dancing Script",cursive;color:var(--acc);text-align:left}
+.letter p{margin:0 0 1em;text-align:left;font-size:clamp(1.18rem,3.8vw,1.38rem);line-height:1.55}
+.dv{margin:.2em 0;color:var(--acc);letter-spacing:.5em}
+.sig{margin-top:.4em;text-align:right;font:700 1.7rem/1.3 "Dancing Script",cursive;color:var(--acc)}
+.x{position:absolute;top:10px;right:12px;z-index:3;width:38px;height:38px;border:0;border-radius:50%;background:none;color:var(--pi);font:400 1.8rem/1 Georgia,serif;cursor:pointer}
+.bye{display:block;margin:1.4em auto 0;padding:.5em 1.4em;border:1px solid var(--acc);border-radius:99px;background:none;color:var(--acc);font:600 1.1rem "Cormorant Garamond",Georgia,serif;cursor:pointer}
+.x:focus-visible,.bye:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.h{position:absolute;bottom:-40px;z-index:1;color:var(--acc);font-style:normal;pointer-events:none;opacity:0;animation:rise linear forwards}
+@keyframes rise{10%{opacity:.85}to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.letter>:not(.x){opacity:1!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Para minha princesinha, com amor</h1>
+  <p class="sub">Suas flores favoritas que um dia te darei</p>
+  <div class="scene" id="scene">
+    <svg viewBox="0 0 400 470" role="img" aria-label="Buquê de margaridas e lírios amarrado com um laço rosa">
+      <defs>
+        <linearGradient id="lg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#cfe0a0"/><stop offset=".35" stop-color="#fbfcf0"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+      </defs>
+      <g class="bq" id="bq"></g>
+    </svg>
+    <button class="env" id="env" type="button" aria-label="Abrir a carta de amor">
+      <span class="eb"></span>
+      <span class="ep"></span>
+      <span class="ef"></span>
+      <span class="el"><svg viewBox="0 0 100 66.7" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L50 37.3L100 0M0 66.7L50 37.3L100 66.7"/></svg></span>
+      <span class="eflap"></span>
+      <span class="es"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#c8325c"/><path d="M12 17.5s-5.5-3.4-5.5-7a3 3 0 0 1 5.5-1.6 3 3 0 0 1 5.5 1.6c0 3.6-5.5 7-5.5 7z" fill="#ffd9e3"/></svg></span>
+    </button>
+  </div>
+</main>
+
+<div class="ov" id="ov" hidden>
+  <article class="letter" role="dialog" aria-modal="true" aria-labelledby="lt">
+    <button class="x" type="button" data-close aria-label="Fechar a carta">×</button>
+    <h2 id="lt">Minha Maria,</h2>
+    <p>No meio da primavera, eu te encontrei. Ficarei encantado no calor do verão com você. E no outono quero poder te encontrar. Para que no inverno meu mundo se aqueça com a sua presença.</p>
+    <p>Eu me atropelo em palavras, no que posso dizer, no que quero falar, pra expressar meu amor por você e o quanto você melhorou tudo pra mim.</p>
+    <p>Você é o meu abrigo, a minha alegria e a minha melhor companhia. Não existe lugar onde eu prefira estar do que ao seu lado.</p>
+    <p>Espero que você sinta pelo menos metade do amor que eu quero expressar por ti e que saiba que para sempre esse amor vai se renovar e aumentar dia após dia. Eu me apaixono por você cada vez mais e cada dia que passo com você só me faz mais feliz e completo. Vivi para encontrar minha metade e encontrei ela em você.</p>
+    <div class="dv" aria-hidden="true">❀ ♥ ❀</div>
+    <div class="sig">Se Panem inteiro estivesse contra você, eu ainda escolheria estar ao seu lado em todas as rebeliões.<br>Eu te amo. ♥</div>
+    <button class="bye" type="button" data-close>Guardar a carta</button>
+  </article>
+</div>
+
+<script>
+(function(){
+  var f=function(x,y,s,r){return 'translate('+x+' '+y+') rotate('+r+') scale('+s+')'};
+  function ring(n,off,fill){var p='';for(var i=0;i<n;i++)p+='<ellipse cy="-18" rx="5.2" ry="14" fill="'+fill+'" transform="rotate('+(i*360/n+off)+')"/>';return p}
+  function daisy(x,y,s,r){
+    return '<g transform="'+f(x,y,s,r)+'" stroke="#e6d6dd" stroke-width=".8">'+ring(14,12.8,'#f9eaf0')+ring(14,0,'#fffdfb')+'</g>'+
+      '<g transform="'+f(x,y,s,r)+'"><circle r="10" fill="#f5bd1f"/><circle r="5" fill="#d78a06" opacity=".55"/></g>';
+  }
+  function lily(x,y,s,r){
+    var p='',a='';
+    [0,1].forEach(function(k){for(var i=k;i<6;i+=2){
+      var t='rotate('+(i*60)+') scale('+(k?.86:1)+')';
+      p+='<g transform="'+t+'"><path d="M0 0C-13-12-14-38 0-56C14-38 13-12 0 0Z" fill="url(#lg)" stroke="#d6cad0" stroke-width=".8"/><path d="M0-8V-44" stroke="#a9b878" stroke-width="1" opacity=".5"/></g>';
+    }});
+    for(var j=0;j<6;j++)a+='<g transform="rotate('+(j*60+30)+')"><path d="M0 0V-24" stroke="#e8dca0" stroke-width="1.6"/><ellipse cy="-26" rx="2.6" ry="6" fill="#a3440f"/></g>';
+    return '<g transform="'+f(x,y,s,r)+'">'+p+a+'<path d="M0 0V-30" stroke="#8cc17a" stroke-width="2"/><circle cy="-31" r="2.6" fill="#6aa65c"/></g>';
+  }
+  function leaf(x,y,r,s){return '<g transform="'+f(x,y,s,r)+'"><path d="M0 0C14-16 40-18 62-6C42 10 14 10 0 0Z" fill="#5d9c60"/><path d="M4 0C24-5 42-8 58-6" stroke="#3e7a45" fill="none" stroke-width="1.2"/></g>'}
+
+  var back=[['d',95,118,.95,10],['d',305,108,.9,-12],['d',52,212,.85,30],['d',350,218,.85,-20],['d',200,52,.95,0]],
+      lil=[['l',200,128,1.05,0],['l',120,192,1,18],['l',282,190,1,-14]],
+      front=[['d',200,222,1.05,6],['d',140,268,.95,-10],['d',262,270,.95,14],['d',78,262,.85,0],['d',330,262,.85,0]],
+      all=back.concat(lil,front),
+      leaves=[[198,335,-155,1.1],[202,335,-25,1.1],[192,305,-130,.95],[208,305,-50,.95],[186,280,-160,.8],[214,280,-20,.8]];
+  var draw=function(a){return (a[0]=='d'?daisy:lily)(a[1],a[2],a[3],a[4])};
+
+  var stems='<g fill="none" stroke="#4d8c52" stroke-width="4.5" stroke-linecap="round">'+all.map(function(a){
+    var x=a[1],y=a[2];
+    return '<path d="M'+x+' '+y+'Q'+(x+(200-x)*.1)+' '+(y+(360-y)*.65)+' 200 360L'+(200+(x-200)*.12)+' 442"/>';
+  }).join('')+'</g>';
+
+  var bow='<g transform="translate(200 360)">'+
+    '<path d="M-6 6C-22 40-38 64-52 92L-30 84L-20 100C-8 70 0 42 5 8Z" fill="#d94a76"/>'+
+    '<path d="M6 6C22 40 38 64 52 92L30 84L20 100C8 70 0 42-5 8Z" fill="#e8588a"/>'+
+    '<path d="M0 0C-28-38-80-34-76 2C-72 30-30 22 0 0Z" fill="#ee6b94" stroke="#c63a66" stroke-width="1.5"/>'+
+    '<path d="M0 0C28-38 80-34 76 2C72 30 30 22 0 0Z" fill="#ee6b94" stroke="#c63a66" stroke-width="1.5"/>'+
+    '<path d="M-6 0C-28-22-56-20-58 0C-52 12-26 10-6 0Z" fill="#f79ab6" opacity=".7"/>'+
+    '<path d="M6 0C28-22 56-20 58 0C52 12 26 10 6 0Z" fill="#f79ab6" opacity=".7"/>'+
+    '<ellipse rx="12" ry="14" fill="#d8446f" stroke="#b02e57" stroke-width="1.2"/></g>';
+
+  document.getElementById('bq').innerHTML=stems+leaves.map(function(l){return leaf(l[0],l[1],l[2],l[3])}).join('')+
+    back.map(draw).join('')+lil.map(draw).join('')+front.map(draw).join('')+bow;
+
+  var env=document.getElementById('env'),ov=document.getElementById('ov'),scene=document.getElementById('scene'),busy=false,
+      reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  Array.prototype.forEach.call(ov.querySelectorAll('.letter>:not(.x)'),function(e,i){e.style.setProperty('--i',i)});
+
+  function hearts(){
+    if(reduce)return;
+    for(var i=0;i<18;i++){
+      var h=document.createElement('i');h.className='h';h.textContent='♥';
+      h.style.cssText='left:'+Math.random()*100+'%;font-size:'+(12+Math.random()*20)+'px;animation-duration:'+(4+Math.random()*4)+'s;animation-delay:'+Math.random()*2+'s';
+      ov.appendChild(h);(function(n){setTimeout(function(){n.remove()},9500)})(h);
+    }
+  }
+  function openLetter(){
+    if(busy||!ov.hidden)return;
+    busy=true;env.classList.add('open');
+    setTimeout(function(){
+      ov.hidden=false;
+      requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add('show')})});
+      hearts();
+      ov.querySelector('.x').focus({preventScroll:true});
+    },reduce?0:700);
+  }
+  function closeLetter(){
+    if(ov.hidden)return;
+    ov.classList.remove('show');
+    setTimeout(function(){ov.hidden=true;env.classList.remove('open');busy=false;env.focus({preventScroll:true})},400);
+  }
+  scene.addEventListener('click',openLetter);
+  Array.prototype.forEach.call(ov.querySelectorAll('[data-close]'),function(b){b.addEventListener('click',closeLetter)});
+  ov.addEventListener('click',function(e){if(e.target===ov)closeLetter()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLetter()});
+})();
+</script>
+</body>
+</html>
